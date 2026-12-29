@@ -1,0 +1,919 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Ranking &amp; Watchlist de Anime</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #17152b 0%, #0b0d14 55%, #07080d 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(17, 21, 34, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Escala de colores automática por calificación */
+    .tier-morado   { border-left: 4px solid #9b5de5; }
+    .tier-rojo     { border-left: 4px solid #ef4444; }
+    .tier-azul     { border-left: 4px solid #38bdf8; }
+    .tier-verde    { border-left: 4px solid #22c55e; }
+    .tier-amarillo { border-left: 4px solid #eab308; }
+    .tier-reprobado{ border-left: 4px solid #7f1d1d; }
+    .tier-neutro   { border-left: 4px solid #475569; }
+
+    .pill-morado {
+      background: rgba(155, 93, 229, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(155, 93, 229, 0.55);
+    }
+    .pill-rojo {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+    }
+    .pill-azul {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+    }
+    .pill-verde {
+      background: rgba(34, 197, 94, 0.18);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+    }
+    .pill-amarillo {
+      background: rgba(234, 179, 8, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(234, 179, 8, 0.55);
+    }
+    .pill-reprobado {
+      background: rgba(127, 29, 29, 0.45);
+      color: #fca5a5;
+      border: 1px solid rgba(127, 29, 29, 0.85);
+    }
+    .pill-neutro {
+      background: rgba(71, 85, 105, 0.25);
+      color: #cbd5e1;
+      border: 1px solid rgba(100, 116, 139, 0.4);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased pb-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- Encabezado -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Ranking &amp; Watchlist
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Busca por título en inglés/español, japonés o temas OP/ED.
+        </p>
+      </div>
+      <button
+        id="btnAddAnime"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition cursor-pointer shrink-0"
+      >
+        <span>+ Agregar anime</span>
+      </button>
+    </header>
+
+    <!-- Leyenda visual de escala (sin texto de color en fichas) -->
+    <section class="glass-card rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
+      <span class="text-slate-400 font-semibold uppercase tracking-wider text-[11px]">Escala:</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#9b5de5"></span>9.5–10</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#ef4444"></span>9.0–9.4</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#38bdf8"></span>8.0–8.9</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#22c55e"></span>7.0–7.9</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#eab308"></span>6.0–6.9</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#7f1d1d"></span>≤ 5.9</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#475569"></span>Sin nota</span>
+    </section>
+
+    <!-- Controles: búsqueda, orden, estados y filtros de temas -->
+    <section class="glass-card rounded-2xl p-4 mb-5 space-y-3.5">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar anime (EN/ES, JP) o tema (OP 2, Black Catcher...)"
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/70"
+        />
+        <select
+          id="sortSelect"
+          aria-label="Ordenar lista"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500/70 cursor-pointer"
+        >
+          <option value="score-desc">Puntaje: mayor a menor</option>
+          <option value="score-asc">Puntaje: menor a mayor</option>
+          <option value="title-asc">Título (A → Z)</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80">
+        <!-- Filtros por estado -->
+        <div id="statusFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-status="todos" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Todos</button>
+          <button type="button" data-status="visto" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Vistos</button>
+          <button type="button" data-status="viendo" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Viendo</button>
+          <button type="button" data-status="pausado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Pausado 2027</button>
+          <button type="button" data-status="botado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Botado</button>
+        </div>
+
+        <!-- Filtros rápidos de temas -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="filterOpYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer">
+            Con OP Sí
+          </button>
+          <button type="button" id="filterEdYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer">
+            Con ED Sí
+          </button>
+          <button type="button" id="btnClearFilters" class="hidden px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white transition cursor-pointer">
+            Limpiar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel colapsable: Temas marcados (Sí) -->
+    <section class="glass-card rounded-2xl mb-5 overflow-hidden">
+      <button
+        id="toggleMarkedThemesBtn"
+        type="button"
+        aria-expanded="false"
+        class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/40 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-white">Temas marcados</span>
+          <span id="markedThemesCount" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-purple-500/20 text-purple-200 border border-purple-500/40">
+            0
+          </span>
+        </div>
+        <span id="toggleMarkedThemesIcon" class="text-xs text-slate-400">Mostrar</span>
+      </button>
+      <div id="markedThemesPanel" class="hidden px-4 pb-4 pt-1 border-t border-slate-800/70">
+        <div id="markedThemesList" class="flex flex-wrap gap-2 mt-2"></div>
+      </div>
+    </section>
+
+    <!-- Contador -->
+    <div class="flex items-center justify-between text-xs text-slate-400 mb-3 px-1">
+      <span id="resultsCount">0 animes</span>
+      <span>Guardado local automático</span>
+    </div>
+
+    <!-- Grid de fichas -->
+    <main id="animeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></main>
+
+    <!-- Estado vacío -->
+    <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center mt-4">
+      <p class="text-base font-semibold text-white">No hay animes que coincidan</p>
+      <p class="text-sm text-slate-400 mt-1">Ajusta la búsqueda o los filtros activos.</p>
+    </div>
+
+    <!-- Pie discreto para restaurar lista base -->
+    <footer class="mt-10 pt-4 border-t border-slate-800/70 flex items-center justify-between text-xs text-slate-500">
+      <span>Lista personal sin conexión</span>
+      <button id="btnRestoreBase" type="button" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer transition">
+        Restaurar lista base
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal Agregar / Editar -->
+  <div id="animeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-950/95 backdrop-blur z-10">
+        <h2 id="modalTitle" class="text-base font-bold text-white">Agregar anime</h2>
+        <button id="btnCloseModal" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+
+      <form id="animeForm" class="p-5 space-y-4">
+        <input type="hidden" id="fieldId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título (EN / ES) *</label>
+            <input id="fieldTitle" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+          <div>
+            <label for="fieldJpTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título en japonés</label>
+            <input id="fieldJpTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="fieldScore" class="text-xs font-semibold text-slate-300">Calificación (0.0 – 10.0)</label>
+              <span id="modalScorePreview" class="text-[11px] font-semibold px-2 py-0.5 rounded-md pill-neutro">—</span>
+            </div>
+            <input id="fieldScore" type="number" step="0.1" min="0" max="10" placeholder="Vacío = sin nota" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+          <div>
+            <label for="fieldStatus" class="block text-xs font-semibold text-slate-300 mb-1">Estado</label>
+            <select id="fieldStatus" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <option value="visto">Visto</option>
+              <option value="viendo">Viendo</option>
+              <option value="pausado">Pausado 2027</option>
+              <option value="botado">Botado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Temas OP / ED en el modal -->
+        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-300">Temas (OP / ED)</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="modalAddOpBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-500/20 text-purple-200 border border-purple-500/40 hover:bg-purple-500/30 cursor-pointer">+ OP</button>
+              <button type="button" id="modalAddEdBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-500/40 hover:bg-sky-500/30 cursor-pointer">+ ED</button>
+            </div>
+          </div>
+          <div id="modalThemesList" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="btnDeleteAnime" class="hidden px-3.5 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-xs font-semibold cursor-pointer">
+            Eliminar
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm cursor-pointer">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold cursor-pointer">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación simple (sin confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl p-5 max-w-sm w-full shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-bold text-white">Confirmar acción</h3>
+      <p id="confirmMessage" class="text-sm text-slate-400 mt-1 mb-4"></p>
+      <div class="flex justify-end gap-2">
+        <button id="btnConfirmCancel" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 cursor-pointer">Cancelar</button>
+        <button id="btnConfirmOk" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white cursor-pointer">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'animeWatchlist_clean_v2';
+
+    // Lista inicial estrictamente depurada (sin duplicados ni temas extra activos)
+    const BASE_LIST = [
+      {
+        id: 'iriya',
+        title: 'Iriya no Sora, UFO no Natsu',
+        jpTitle: '',
+        score: 9.6,
+        status: 'visto',
+        themes: [{ id: 't-iriya-op', type: 'OP', label: 'OP', title: '', yes: true }]
+      },
+      {
+        id: 'pseudo-harem',
+        title: 'Pseudo Harem',
+        jpTitle: 'Giji Harem',
+        score: 9.3,
+        status: 'visto',
+        themes: []
+      },
+      {
+        id: 'smoking-supermarket',
+        title: 'Smoking Behind the Supermarket with You',
+        jpTitle: 'Super no Ura de Yani Suu Futari',
+        score: 8.7,
+        status: 'visto',
+        themes: []
+      },
+      {
+        id: 'insomniacs',
+        title: 'Insomniacs After School',
+        jpTitle: 'Kimi wa Houkago Insomnia',
+        score: null,
+        status: 'viendo',
+        themes: []
+      },
+      {
+        id: 'skip-and-loafer',
+        title: 'Skip and Loafer',
+        jpTitle: 'Skip to Loafer',
+        score: null,
+        status: 'pausado',
+        themes: []
+      },
+      {
+        id: 'call-of-the-night',
+        title: 'Call of the Night',
+        jpTitle: 'Yofukashi no Uta',
+        score: null,
+        status: 'botado',
+        themes: []
+      }
+    ];
+
+    let state = {
+      animes: [],
+      search: '',
+      sort: 'score-desc',
+      status: 'todos',
+      onlyOpYes: false,
+      onlyEdYes: false,
+      themesPanelOpen: false
+    };
+
+    let draftThemes = [];
+    let pendingConfirm = null;
+
+    function cloneBase() {
+      return BASE_LIST.map(a => ({
+        ...a,
+        themes: (a.themes || []).map(t => ({ ...t }))
+      }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.animes)) {
+            state.animes = parsed.animes;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Error leyendo localStorage:', err);
+      }
+      state.animes = cloneBase();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ animes: state.animes }));
+      } catch (err) {
+        console.error('Error guardando localStorage:', err);
+      }
+    }
+
+    function getTier(score) {
+      if (score === null || score === '' || Number.isNaN(Number(score))) {
+        return { key: 'neutro', border: 'tier-neutro', pill: 'pill-neutro', reprobado: false };
+      }
+      const s = Number(score);
+      if (s >= 9.5) return { key: 'morado', border: 'tier-morado', pill: 'pill-morado', reprobado: false };
+      if (s >= 9.0) return { key: 'rojo', border: 'tier-rojo', pill: 'pill-rojo', reprobado: false };
+      if (s >= 8.0) return { key: 'azul', border: 'tier-azul', pill: 'pill-azul', reprobado: false };
+      if (s >= 7.0) return { key: 'verde', border: 'tier-verde', pill: 'pill-verde', reprobado: false };
+      if (s >= 6.0) return { key: 'amarillo', border: 'tier-amarillo', pill: 'pill-amarillo', reprobado: false };
+      return { key: 'reprobado', border: 'tier-reprobado', pill: 'pill-reprobado', reprobado: true };
+    }
+
+    function statusLabel(status) {
+      switch (status) {
+        case 'visto': return 'Visto';
+        case 'viendo': return 'Viendo';
+        case 'pausado': return 'Pausado 2027';
+        case 'botado': return 'Botado';
+        default: return status;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function makeThemeId() {
+      return 'th-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function renderFiltersUI() {
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const active = btn.dataset.status === state.status;
+        btn.className = `status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0 ${
+          active
+            ? 'bg-purple-600 text-white'
+            : 'bg-slate-900/80 text-slate-300 border border-slate-700/70 hover:bg-slate-800'
+        }`;
+      });
+
+      const opBtn = document.getElementById('filterOpYesBtn');
+      opBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+        state.onlyOpYes
+          ? 'bg-purple-600 text-white border-purple-400'
+          : 'bg-slate-900/80 text-slate-300 border-slate-700/70 hover:bg-slate-800'
+      }`;
+
+      const edBtn = document.getElementById('filterEdYesBtn');
+      edBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+        state.onlyEdYes
+          ? 'bg-sky-600 text-white border-sky-400'
+          : 'bg-slate-900/80 text-slate-300 border-slate-700/70 hover:bg-slate-800'
+      }`;
+
+      const hasFilters = state.status !== 'todos' || state.onlyOpYes || state.onlyEdYes || state.search.trim() !== '';
+      document.getElementById('btnClearFilters').classList.toggle('hidden', !hasFilters);
+    }
+
+    function renderMarkedThemesPanel() {
+      const marked = [];
+      state.animes.forEach(anime => {
+        (anime.themes || []).forEach(th => {
+          if (th.yes) {
+            marked.push({ anime, theme: th });
+          }
+        });
+      });
+
+      document.getElementById('markedThemesCount').textContent = String(marked.length);
+      const panel = document.getElementById('markedThemesPanel');
+      const icon = document.getElementById('toggleMarkedThemesIcon');
+      const btn = document.getElementById('toggleMarkedThemesBtn');
+
+      panel.classList.toggle('hidden', !state.themesPanelOpen);
+      btn.setAttribute('aria-expanded', String(state.themesPanelOpen));
+      icon.textContent = state.themesPanelOpen ? 'Ocultar' : 'Mostrar';
+
+      const list = document.getElementById('markedThemesList');
+      if (marked.length === 0) {
+        list.innerHTML = '<span class="text-xs text-slate-500">Aún no hay temas marcados.</span>';
+        return;
+      }
+
+      list.innerHTML = marked.map(({ anime, theme }) => {
+        const tag = theme.label ? escapeHtml(theme.label) : theme.type;
+        const song = theme.title ? ` · ${escapeHtml(theme.title)}` : '';
+        const isOp = theme.type === 'OP';
+        const style = isOp
+          ? 'bg-purple-500/15 border-purple-500/40 text-purple-200'
+          : 'bg-sky-500/15 border-sky-500/40 text-sky-200';
+        return `
+          <button
+            type="button"
+            data-edit-anime="${escapeHtml(anime.id)}"
+            class="open-edit-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium cursor-pointer hover:brightness-110 transition ${style}"
+          >
+            <span class="font-bold">${escapeHtml(anime.title)}</span>
+            <span class="opacity-80">(${tag}${song})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.animes.filter(anime => {
+        if (state.status !== 'todos' && anime.status !== state.status) return false;
+        const themes = anime.themes || [];
+        if (state.onlyOpYes && !themes.some(t => t.type === 'OP' && t.yes)) return false;
+        if (state.onlyEdYes && !themes.some(t => t.type === 'ED' && t.yes)) return false;
+
+        if (q) {
+          const inTitle = (anime.title || '').toLowerCase().includes(q);
+          const inJp = (anime.jpTitle || '').toLowerCase().includes(q);
+          const inThemes = themes.some(t =>
+            (t.type || '').toLowerCase().includes(q) ||
+            (t.label || '').toLowerCase().includes(q) ||
+            (t.title || '').toLowerCase().includes(q)
+          );
+          if (!inTitle && !inJp && !inThemes) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sort === 'score-desc') {
+          const sa = a.score === null || a.score === '' ? -1 : Number(a.score);
+          const sb = b.score === null || b.score === '' ? -1 : Number(b.score);
+          if (sb !== sa) return sb - sa;
+          return a.title.localeCompare(b.title);
+        }
+        if (state.sort === 'score-asc') {
+          const sa = a.score === null || a.score === '' ? 999 : Number(a.score);
+          const sb = b.score === null || b.score === '' ? 999 : Number(b.score);
+          if (sa !== sb) return sa - sb;
+          return a.title.localeCompare(b.title);
+        }
+        return a.title.localeCompare(b.title);
+      });
+
+      document.getElementById('resultsCount').textContent =
+        `${filtered.length} de ${state.animes.length} anime${state.animes.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('animeGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(anime => {
+        const tier = getTier(anime.score);
+        const hasScore = anime.score !== null && anime.score !== '' && !Number.isNaN(Number(anime.score));
+        const scoreText = hasScore ? Number(anime.score).toFixed(1) : '—';
+        const themes = anime.themes || [];
+
+        const themesHtml = themes.length
+          ? themes.map(th => {
+              const label = th.label ? escapeHtml(th.label) : th.type;
+              const song = th.title ? `<span class="opacity-80 font-normal">· ${escapeHtml(th.title)}</span>` : '';
+              const activeClass = th.yes
+                ? (th.type === 'OP'
+                    ? 'bg-purple-500/25 border-purple-400/70 text-purple-100 shadow-sm'
+                    : 'bg-sky-500/25 border-sky-400/70 text-sky-100 shadow-sm')
+                : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200';
+              return `
+                <button
+                  type="button"
+                  data-anime-id="${escapeHtml(anime.id)}"
+                  data-theme-id="${escapeHtml(th.id)}"
+                  aria-pressed="${th.yes ? 'true' : 'false'}"
+                  class="toggle-theme-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-medium cursor-pointer transition ${activeClass}"
+                  title="Alternar estado"
+                >
+                  <span>${label}</span>
+                  ${song}
+                </button>
+              `;
+            }).join('')
+          : '<span class="text-xs text-slate-500">Sin temas agregados</span>';
+
+        return `
+          <article class="glass-card ${tier.border} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800/90 text-slate-300 border border-slate-700/70">
+                    ${escapeHtml(statusLabel(anime.status))}
+                  </span>
+                  ${tier.reprobado
+                    ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-950/90 text-red-300 border border-red-800/80">Reprobado</span>'
+                    : ''
+                  }
+                </div>
+                <span class="px-2.5 py-1 rounded-xl text-sm font-extrabold shrink-0 ${tier.pill}">
+                  ${scoreText}
+                </span>
+              </div>
+
+              <h2 class="text-base font-bold text-white leading-snug">${escapeHtml(anime.title)}</h2>
+              ${anime.jpTitle
+                ? `<p class="text-xs text-slate-400 italic mt-0.5">${escapeHtml(anime.jpTitle)}</p>`
+                : ''
+              }
+            </div>
+
+            <!-- Desglose de OP / ED en la ficha -->
+            <div class="space-y-2 pt-3 border-t border-slate-800/80">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${themesHtml}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-anime-id="${escapeHtml(anime.id)}" data-type="OP" class="quick-add-theme px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-purple-600/30 text-slate-300 hover:text-purple-200 border border-slate-700/70 cursor-pointer transition">
+                    + OP
+                  </button>
+                  <button type="button" data-anime-id="${escapeHtml(anime.id)}" data-type="ED" class="quick-add-theme px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-600/30 text-slate-300 hover:text-sky-200 border border-slate-700/70 cursor-pointer transition">
+                    + ED
+                  </button>
+                </div>
+
+                <button type="button" data-edit-anime="${escapeHtml(anime.id)}" class="open-edit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer transition">
+                  Editar
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      renderFiltersUI();
+      renderMarkedThemesPanel();
+      renderGrid();
+    }
+
+    // Modal Agregar / Editar
+    const modal = document.getElementById('animeModal');
+    const form = document.getElementById('animeForm');
+    const fieldScore = document.getElementById('fieldScore');
+
+    function updateModalScorePreview() {
+      const raw = fieldScore.value.trim();
+      const tier = getTier(raw === '' ? null : Number(raw));
+      const badge = document.getElementById('modalScorePreview');
+      badge.className = `text-[11px] font-semibold px-2 py-0.5 rounded-md ${tier.pill}`;
+      badge.textContent = raw === '' ? 'Sin nota' : (tier.reprobado ? 'Reprobado' : Number(raw).toFixed(1));
+    }
+
+    function renderModalThemes() {
+      const container = document.getElementById('modalThemesList');
+      if (draftThemes.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500">Usa "+ OP" o "+ ED" para agregar temas de este anime.</p>';
+        return;
+      }
+
+      container.innerHTML = draftThemes.map((th, idx) => `
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
+          <select data-idx="${idx}" class="draft-type px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+            <option value="OP" ${th.type === 'OP' ? 'selected' : ''}>OP</option>
+            <option value="ED" ${th.type === 'ED' ? 'selected' : ''}>ED</option>
+          </select>
+          <input data-idx="${idx}" type="text" value="${escapeHtml(th.label)}" placeholder="Etiqueta (ej. OP 2)" class="draft-label w-24 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+          <input data-idx="${idx}" type="text" value="${escapeHtml(th.title)}" placeholder="Canción (opcional)" class="draft-title flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 cursor-pointer select-none">
+            <input data-idx="${idx}" type="checkbox" class="draft-yes accent-purple-500" ${th.yes ? 'checked' : ''} />
+            <span>Sí</span>
+          </label>
+          <button data-idx="${idx}" type="button" class="draft-remove px-2 py-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-950/50 text-xs cursor-pointer">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function openModal(animeId = null) {
+      const btnDelete = document.getElementById('btnDeleteAnime');
+      if (animeId) {
+        const anime = state.animes.find(a => a.id === animeId);
+        if (!anime) return;
+        document.getElementById('modalTitle').textContent = 'Editar anime';
+        document.getElementById('fieldId').value = anime.id;
+        document.getElementById('fieldTitle').value = anime.title || '';
+        document.getElementById('fieldJpTitle').value = anime.jpTitle || '';
+        document.getElementById('fieldScore').value = anime.score === null || anime.score === undefined ? '' : anime.score;
+        document.getElementById('fieldStatus').value = anime.status || 'visto';
+        draftThemes = (anime.themes || []).map(t => ({ ...t }));
+        btnDelete.classList.remove('hidden');
+      } else {
+        document.getElementById('modalTitle').textContent = 'Agregar anime';
+        form.reset();
+        document.getElementById('fieldId').value = '';
+        document.getElementById('fieldStatus').value = 'viendo';
+        draftThemes = [];
+        btnDelete.classList.add('hidden');
+      }
+      updateModalScorePreview();
+      renderModalThemes();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Confirmación modal
+    const confirmModal = document.getElementById('confirmModal');
+    function openConfirm(title, message, onOk) {
+      pendingConfirm = onOk;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    document.getElementById('btnConfirmCancel').addEventListener('click', () => {
+      pendingConfirm = null;
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+
+    document.getElementById('btnConfirmOk').addEventListener('click', () => {
+      if (typeof pendingConfirm === 'function') pendingConfirm();
+      pendingConfirm = null;
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+
+    // Eventos
+    document.getElementById('btnAddAnime').addEventListener('click', () => openModal(null));
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    fieldScore.addEventListener('input', updateModalScorePreview);
+
+    document.getElementById('modalAddOpBtn').addEventListener('click', () => {
+      const count = draftThemes.filter(t => t.type === 'OP').length + 1;
+      draftThemes.push({ id: makeThemeId(), type: 'OP', label: `OP ${count}`, title: '', yes: false });
+      renderModalThemes();
+    });
+
+    document.getElementById('modalAddEdBtn').addEventListener('click', () => {
+      const count = draftThemes.filter(t => t.type === 'ED').length + 1;
+      draftThemes.push({ id: makeThemeId(), type: 'ED', label: `ED ${count}`, title: '', yes: false });
+      renderModalThemes();
+    });
+
+    document.getElementById('modalAddEdBtn').addEventListener('click', () => {
+      const count = draftThemes.filter(t => t.type === 'ED').length + 1;
+      draftThemes.push({ id: makeThemeId(), type: 'ED', label: `ED ${count}`, title: '', yes: true });
+      renderModalThemes();
+    });
+
+    document.getElementById('modalThemesList').addEventListener('input', e => {
+      const idx = Number(e.target.dataset.idx);
+      if (Number.isNaN(idx) || !draftThemes[idx]) return;
+      if (e.target.classList.contains('draft-label')) draftThemes[idx].label = e.target.value;
+      if (e.target.classList.contains('draft-title')) draftThemes[idx].title = e.target.value;
+    });
+
+    document.getElementById('modalThemesList').addEventListener('change', e => {
+      const idx = Number(e.target.dataset.idx);
+      if (Number.isNaN(idx) || !draftThemes[idx]) return;
+      if (e.target.classList.contains('draft-type')) draftThemes[idx].type = e.target.value;
+      if (e.target.classList.contains('draft-yes')) draftThemes[idx].yes = e.target.checked;
+    });
+
+    document.getElementById('modalThemesList').addEventListener('click', e => {
+      const btn = e.target.closest('.draft-remove');
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      draftThemes.splice(idx, 1);
+      renderModalThemes();
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('fieldTitle').value.trim();
+      if (!title) return;
+
+      const rawScore = document.getElementById('fieldScore').value.trim();
+      const score = rawScore === '' ? null : Math.min(10, Math.max(0, Number(rawScore)));
+      const id = document.getElementById('fieldId').value;
+
+      const entry = {
+        id: id || 'anime-' + Date.now().toString(36),
+        title,
+        jpTitle: document.getElementById('fieldJpTitle').value.trim(),
+        score,
+        status: document.getElementById('fieldStatus').value,
+        themes: draftThemes.map(t => ({
+          id: t.id || makeThemeId(),
+          type: t.type === 'ED' ? 'ED' : 'OP',
+          label: (t.label || '').trim() || t.type,
+          title: (t.title || '').trim(),
+          yes: Boolean(t.yes)
+        }))
+      };
+
+      if (id) {
+        const idx = state.animes.findIndex(a => a.id === id);
+        if (idx !== -1) state.animes[idx] = entry;
+      } else {
+        state.animes.unshift(entry);
+      }
+
+      saveState();
+      closeModal();
+      render();
+    });
+
+    document.getElementById('btnDeleteAnime').addEventListener('click', () => {
+      const id = document.getElementById('fieldId').value;
+      const anime = state.animes.find(a => a.id === id);
+      if (!anime) return;
+      openConfirm('Eliminar anime', `Se quitará "${anime.title}" de tu lista.`, () => {
+        state.animes = state.animes.filter(a => a.id !== id);
+        saveState();
+        closeModal();
+        render();
+      });
+    });
+
+    // Delegación en grid y panel de temas marcados
+    document.body.addEventListener('click', e => {
+      const editBtn = e.target.closest('.open-edit-btn');
+      if (editBtn) {
+        openModal(editBtn.dataset.editAnime);
+        return;
+      }
+
+      const toggleBtn = e.target.closest('.toggle-theme-btn');
+      if (toggleBtn) {
+        const anime = state.animes.find(a => a.id === toggleBtn.dataset.animeId);
+        const th = anime && (anime.themes || []).find(t => t.id === toggleBtn.dataset.themeId);
+        if (th) {
+          th.yes = !th.yes;
+          saveState();
+          render();
+        }
+        return;
+      }
+
+      const removeBtn = e.target.closest('.remove-theme-btn');
+      if (removeBtn) {
+        const anime = state.animes.find(a => a.id === removeBtn.dataset.animeId);
+        if (anime) {
+          anime.themes = (anime.themes || []).filter(t => t.id !== removeBtn.dataset.themeId);
+          saveState();
+          render();
+        }
+        return;
+      }
+
+      const quickAdd = e.target.closest('.quick-add-theme');
+      if (quickAdd) {
+        const anime = state.animes.find(a => a.id === quickAdd.dataset.animeId);
+        if (anime) {
+          anime.themes = anime.themes || [];
+          const type = quickAdd.dataset.type === 'ED' ? 'ED' : 'OP';
+          const count = anime.themes.filter(t => t.type === type).length + 1;
+          anime.themes.push({ id: makeThemeId(), type, label: `${type} ${count}`, title: '', yes: false });
+          saveState();
+          render();
+        }
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('statusFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.status-btn');
+      if (!btn) return;
+      state.status = btn.dataset.status;
+      render();
+    });
+
+    document.getElementById('filterOpYesBtn').addEventListener('click', () => {
+      state.onlyOpYes = !state.onlyOpYes;
+      render();
+    });
+
+    document.getElementById('filterEdYesBtn').addEventListener('click', () => {
+      state.onlyEdYes = !state.onlyEdYes;
+      render();
+    });
+
+    document.getElementById('btnClearFilters').addEventListener('click', () => {
+      state.status = 'todos';
+      state.onlyOpYes = false;
+      state.onlyEdYes = false;
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    });
+
+    document.getElementById('toggleMarkedThemesBtn').addEventListener('click', () => {
+      state.themesPanelOpen = !state.themesPanelOpen;
+      renderMarkedThemesPanel();
+    });
+
+    document.getElementById('btnRestoreBase').addEventListener('click', () => {
+      openConfirm(
+        'Restaurar lista base',
+        'Se reemplazará la lista actual por los 6 animes depurados iniciales.',
+        () => {
+          state.animes = cloneBase();
+          saveState();
+          render();
+        }
+      );
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
+```
