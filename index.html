@@ -289,5 +289,61 @@ onAuthStateChanged(auth, user => {
   }, () => say('Falta configurar Firestore y sus reglas'));
 });
 </script>
+  <script>
+(() => {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'btn';
+  toggle.textContent = '📝 Agregar notas';
+  const box = document.createElement('textarea');
+  box.className = 'inp hidden';
+  box.rows = 3;
+  box.placeholder = 'Escribe tu nota';
+  $('btnCancel').parentElement.before(toggle, box);
+  toggle.onclick = () => box.classList.toggle('hidden');
+
+  // Cargar la nota al crear o editar
+  const open = openModal;
+  window.openModal = id => {
+    open(id);
+    box.value = animes.find(a => a.id === id)?.note || '';
+    box.classList.add('hidden');
+    toggle.textContent = box.value ? '📝 Ver o editar nota' : '📝 Agregar notas';
+  };
+
+  // Guardar la nota junto con la ficha
+  const submit = $('form').onsubmit;
+  $('form').onsubmit = e => {
+    const id = editing;
+    const note = box.value.trim();
+    const valid = $('fTitle').value.trim();
+    submit(e);
+    if (!valid) return;
+    const anime = id ? animes.find(a => a.id === id) : animes[0];
+    anime.note = note;
+    save();
+  };
+
+  // Botón encendido en las fichas que tienen nota
+  function mark() {
+    $('grid').querySelectorAll('article').forEach(card => {
+      const note = animes.find(a => a.id === card.dataset.id)?.note;
+      if (!note) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn !bg-amber-500 !text-black';
+      btn.textContent = '📝 Nota';
+      const text = document.createElement('p');
+      text.className = 'hidden text-sm text-slate-300 whitespace-pre-wrap break-words';
+      text.textContent = note;
+      btn.onclick = () => text.classList.toggle('hidden');
+      card.querySelector('[data-edit]').before(btn);
+      card.append(text);
+    });
+  }
+  new MutationObserver(mark).observe($('grid'), { childList: true });
+  mark();
+})();
+  </script>
 </body>
 </html>
