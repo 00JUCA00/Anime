@@ -345,5 +345,16 @@ onAuthStateChanged(auth, user => {
   mark();
 })();
   </script>
+  <script>
+STATUS.pausado = 'Pausado';
+STATUS.pendiente = 'Pendiente';
+$('fStatus').innerHTML = Object.entries(STATUS)
+  .map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+// Ocultar "Temas marcados"
+$('marked').closest('details').style.display = 'none';
+
+render();
+  </script>
 </body>
 </html>
