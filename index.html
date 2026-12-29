@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mi Ranking &amp; Watchlist de Anime</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet" />
   <style>
     :root { color-scheme: dark; }
     body {
@@ -41,34 +41,18 @@
 </head>
 <body class="antialiased pb-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
-
-    <!-- Encabezado + Sesión -->
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          Ranking &amp; Watchlist
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">
-          Busca por título en inglés/español, japonés o temas OP/ED.
-        </p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Ranking &amp; Watchlist</h1>
+        <p class="text-sm text-slate-400 mt-1">Busca por título en inglés/español, japonés o temas OP/ED.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnAuth" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-white cursor-pointer transition">
-          Iniciar sesión
-        </button>
-        <button id="btnExportJson" type="button" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 cursor-pointer transition">
-          Exportar
-        </button>
-        <button id="btnImportJson" type="button" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 cursor-pointer transition">
-          Importar
-        </button>
-        <button id="btnAddAnime" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition cursor-pointer shrink-0">
-          <span>+ Agregar anime</span>
-        </button>
+        <button id="btnAuth" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-white cursor-pointer">Iniciar sesión</button>
+        <button id="btnExportJson" type="button" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 cursor-pointer">JSON</button>
+        <button id="btnAddAnime" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold cursor-pointer">+ Agregar anime</button>
       </div>
     </header>
 
-    <!-- Leyenda visual de escala -->
     <section class="glass-card rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
       <span class="text-slate-400 font-semibold uppercase tracking-wider text-[11px]">Escala:</span>
       <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#9b5de5"></span>9.5–10</span>
@@ -80,37 +64,33 @@
       <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#475569"></span>Sin nota</span>
     </section>
 
-    <!-- Controles -->
     <section class="glass-card rounded-2xl p-4 mb-5 space-y-3.5">
       <div class="flex flex-col sm:flex-row gap-3">
-        <input id="searchInput" type="search" placeholder="Buscar anime (EN/ES, JP) o tema (OP 2, Black Catcher...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/70" />
-        <select id="sortSelect" aria-label="Ordenar lista" class="px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500/70 cursor-pointer">
+        <input id="searchInput" type="search" placeholder="Buscar anime (EN/ES, JP) o tema (OP 2, Black Catcher...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white" />
+        <select id="sortSelect" class="px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-sm text-white">
           <option value="score-desc">Puntaje: mayor a menor</option>
           <option value="score-asc">Puntaje: menor a mayor</option>
           <option value="title-asc">Título (A → Z)</option>
         </select>
       </div>
-
       <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80">
         <div id="statusFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-status="todos" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Todos</button>
-          <button type="button" data-status="visto" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Vistos</button>
-          <button type="button" data-status="viendo" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Viendo</button>
-          <button type="button" data-status="pausado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Pausado 2027</button>
-          <button type="button" data-status="botado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0">Botado</button>
+          <button type="button" data-status="todos" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Todos</button>
+          <button type="button" data-status="visto" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Vistos</button>
+          <button type="button" data-status="viendo" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Viendo</button>
+          <button type="button" data-status="pausado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Pausado 2027</button>
+          <button type="button" data-status="botado" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Botado</button>
         </div>
-
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="filterOpYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer">Con OP Sí</button>
-          <button type="button" id="filterEdYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer">Con ED Sí</button>
-          <button type="button" id="btnClearFilters" class="hidden px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white transition cursor-pointer">Limpiar</button>
+          <button type="button" id="filterOpYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer">Con OP Sí</button>
+          <button type="button" id="filterEdYesBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer">Con ED Sí</button>
+          <button type="button" id="btnClearFilters" class="hidden px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white cursor-pointer">Limpiar</button>
         </div>
       </div>
     </section>
 
-    <!-- Panel colapsable: Temas marcados -->
     <section class="glass-card rounded-2xl mb-5 overflow-hidden">
-      <button id="toggleMarkedThemesBtn" type="button" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/40 transition cursor-pointer">
+      <button id="toggleMarkedThemesBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/40 cursor-pointer">
         <div class="flex items-center gap-2">
           <span class="text-sm font-semibold text-white">Temas marcados</span>
           <span id="markedThemesCount" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-purple-500/20 text-purple-200 border border-purple-500/40">0</span>
@@ -122,483 +102,133 @@
       </div>
     </section>
 
-    <!-- Contador -->
     <div class="flex items-center justify-between text-xs text-slate-400 mb-3 px-1">
       <span id="resultsCount">0 animes</span>
       <span id="sessionLabel">Sesión: Invitado</span>
     </div>
 
-    <!-- Grid -->
     <main id="animeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></main>
-
-    <!-- Estado vacío -->
     <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center mt-4">
       <p class="text-base font-semibold text-white">No hay animes que coincidan</p>
-      <p class="text-sm text-slate-400 mt-1">Ajusta la búsqueda o los filtros activos.</p>
     </div>
   </div>
 
-  <!-- Modal Login / Perfil local -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass-card rounded-2xl w-full max-w-md shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-        <h2 class="text-base font-bold text-white">Iniciar sesión local</h2>
-        <button id="btnCloseAuth" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">✕</button>
+        <h2 class="text-base font-bold text-white">Iniciar sesión</h2>
+        <button id="btnCloseAuth" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
       <form id="authForm" class="p-5 space-y-3">
-        <div>
-          <label for="authUser" class="block text-xs font-semibold text-slate-300 mb-1">Usuario o alias</label>
-          <input id="authUser" type="text" required placeholder="ej. 00JUCA00" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-        </div>
-        <div>
-          <label for="authPin" class="block text-xs font-semibold text-slate-300 mb-1">PIN / contraseña (opcional)</label>
-          <input id="authPin" type="password" placeholder="Deja vacío si no quieres PIN" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-        </div>
+        <input id="authUser" type="text" required placeholder="Usuario o alias" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        <input id="authPin" type="password" placeholder="PIN opcional" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
         <p id="authError" class="hidden text-xs text-rose-400"></p>
-        <div class="flex items-center justify-between pt-2">
-          <button id="btnLogout" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 cursor-pointer">Cerrar sesión</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-sm font-semibold text-white cursor-pointer">Entrar</button>
+        <div class="flex justify-between pt-2">
+          <button id="btnLogout" type="button" class="px-3 py-2 rounded-xl bg-slate-800 text-xs text-slate-300 cursor-pointer">Cerrar sesión</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 text-sm font-semibold text-white cursor-pointer">Entrar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal JSON -->
-  <div id="jsonModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl w-full max-w-lg shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-        <h2 id="jsonModalTitle" class="text-base font-bold text-white">Respaldo JSON</h2>
-        <button id="btnCloseJson" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">✕</button>
-      </div>
-      <div class="p-5 space-y-3">
-        <textarea id="jsonArea" rows="9" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 font-mono"></textarea>
-        <div class="flex justify-end gap-2">
-          <button id="btnCopyJson" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white cursor-pointer">Copiar</button>
-          <button id="btnApplyJson" type="button" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white cursor-pointer">Importar lista</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Agregar / Editar -->
   <div id="animeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass-card rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-950/95 backdrop-blur z-10">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-950/95 z-10">
         <h2 id="modalTitle" class="text-base font-bold text-white">Agregar anime</h2>
-        <button id="btnCloseModal" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">✕</button>
+        <button id="btnCloseModal" type="button" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
-
       <form id="animeForm" class="p-5 space-y-4">
         <input type="hidden" id="fieldId" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="fieldTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título (EN / ES) *</label>
-            <input id="fieldTitle" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label for="fieldJpTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título en japonés</label>
-            <input id="fieldJpTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
+          <input id="fieldTitle" type="text" required placeholder="Título (EN / ES) *" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+          <input id="fieldJpTitle" type="text" placeholder="Título en japonés" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="fieldScore" class="text-xs font-semibold text-slate-300">Calificación (0.0 – 10.0)</label>
-              <span id="modalScorePreview" class="text-[11px] font-semibold px-2 py-0.5 rounded-md pill-neutro">—</span>
-            </div>
-            <input id="fieldScore" type="number" step="0.1" min="0" max="10" placeholder="Vacío = sin nota" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label for="fieldStatus" class="block text-xs font-semibold text-slate-300 mb-1">Estado</label>
-            <select id="fieldStatus" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-              <option value="visto">Visto</option>
-              <option value="viendo">Viendo</option>
-              <option value="pausado">Pausado 2027</option>
-              <option value="botado">Botado</option>
-            </select>
-          </div>
+          <input id="fieldScore" type="number" step="0.1" min="0" max="10" placeholder="Calificación (0.0–10.0)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+          <select id="fieldStatus" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+            <option value="visto">Visto</option><option value="viendo">Viendo</option><option value="pausado">Pausado 2027</option><option value="botado">Botado</option>
+          </select>
         </div>
-
         <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-300">Temas (OP / ED)</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="modalAddOpBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-500/20 text-purple-200 border border-purple-500/40 cursor-pointer">+ OP</button>
-              <button type="button" id="modalAddEdBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-500/40 cursor-pointer">+ ED</button>
+            <div class="flex gap-1.5">
+              <button type="button" id="modalAddOpBtn" class="px-2.5 py-1 rounded-lg text-xs bg-purple-500/20 text-purple-200 border border-purple-500/40 cursor-pointer">+ OP</button>
+              <button type="button" id="modalAddEdBtn" class="px-2.5 py-1 rounded-lg text-xs bg-sky-500/20 text-sky-200 border border-sky-500/40 cursor-pointer">+ ED</button>
             </div>
           </div>
           <div id="modalThemesList" class="space-y-2"></div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
-          <button type="button" id="btnDeleteAnime" class="hidden px-3.5 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-xs font-semibold cursor-pointer">Eliminar</button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm cursor-pointer">Cancelar</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold cursor-pointer">Guardar</button>
+        <div class="flex justify-between pt-2 border-t border-slate-800">
+          <button type="button" id="btnDeleteAnime" class="hidden px-3.5 py-2 rounded-xl bg-rose-950 text-rose-200 text-xs font-semibold cursor-pointer">Eliminar</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl bg-slate-800 text-sm text-slate-200 cursor-pointer">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 text-sm font-semibold text-white cursor-pointer">Guardar</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal confirmación -->
-  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl p-5 max-w-sm w-full shadow-2xl">
-      <h3 id="confirmTitle" class="text-base font-bold text-white">Confirmar acción</h3>
-      <p id="confirmMessage" class="text-sm text-slate-400 mt-1 mb-4"></p>
-      <div class="flex justify-end gap-2">
-        <button id="btnConfirmCancel" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 cursor-pointer">Cancelar</button>
-        <button id="btnConfirmOk" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white cursor-pointer">Aceptar</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const SESSION_KEY = 'animeWatchlist_session_v1';
-    const USERS_KEY = 'animeWatchlist_users_v1';
-    const LEGACY_KEY = 'animeWatchlist_clean_v2';
-
-    const BASE_LIST = [
-      { id: 'iriya', title: 'Iriya no Sora, UFO no Natsu', jpTitle: '', score: 9.6, status: 'visto', themes: [{ id: 't-iriya-op', type: 'OP', label: 'OP', title: '', yes: true }] },
-      { id: 'pseudo-harem', title: 'Pseudo Harem', jpTitle: 'Giji Harem', score: 9.3, status: 'visto', themes: [] },
-      { id: 'smoking-supermarket', title: 'Smoking Behind the Supermarket with You', jpTitle: 'Super no Ura de Yani Suu Futari', score: 8.7, status: 'visto', themes: [] },
-      { id: 'insomniacs', title: 'Insomniacs After School', jpTitle: 'Kimi wa Houkago Insomnia', score: null, status: 'viendo', themes: [] },
-      { id: 'skip-and-loafer', title: 'Skip and Loafer', jpTitle: 'Skip to Loafer', score: null, status: 'pausado', themes: [] },
-      { id: 'call-of-the-night', title: 'Call of the Night', jpTitle: 'Yofukashi no Uta', score: null, status: 'botado', themes: [] }
+    const SESSION_KEY='animeWatchlist_session_v1',USERS_KEY='animeWatchlist_users_v1',LEGACY_KEY='animeWatchlist_clean_v2';
+    const BASE_LIST=[
+      {id:'iriya',title:'Iriya no Sora, UFO no Natsu',jpTitle:'',score:9.6,status:'visto',themes:[{id:'t1',type:'OP',label:'OP',title:'',yes:true}]},
+      {id:'pseudo-harem',title:'Pseudo Harem',jpTitle:'Giji Harem',score:9.3,status:'visto',themes:[]},
+      {id:'smoking-supermarket',title:'Smoking Behind the Supermarket with You',jpTitle:'Super no Ura de Yani Suu Futari',score:8.7,status:'visto',themes:[]},
+      {id:'insomniacs',title:'Insomniacs After School',jpTitle:'Kimi wa Houkago Insomnia',score:null,status:'viendo',themes:[]},
+      {id:'skip-and-loafer',title:'Skip and Loafer',jpTitle:'Skip to Loafer',score:null,status:'pausado',themes:[]},
+      {id:'call-of-the-night',title:'Call of the Night',jpTitle:'Yofukashi no Uta',score:null,status:'botado',themes:[]}
     ];
-
-    let currentUser = null;
-    let state = { animes: [], search: '', sort: 'score-desc', status: 'todos', onlyOpYes: false, onlyEdYes: false, themesPanelOpen: false };
-    let draftThemes = [];
-    let pendingConfirm = null;
-
-    function cloneBase() { return BASE_LIST.map(a => ({ ...a, themes: (a.themes || []).map(t => ({ ...t })) })); }
-    function storageKeyForUser(user) { return user ? `animeWatchlist_data_${encodeURIComponent(user)}` : LEGACY_KEY; }
-    function loadUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (_) { return {}; } }
-    function saveUsers(u) { try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (_) {} }
-
-    async function hashPin(pin) {
-      if (!pin) return '';
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
-      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    let currentUser=null,draftThemes=[];
+    let state={animes:[],search:'',sort:'score-desc',status:'todos',onlyOpYes:false,onlyEdYes:false,themesPanelOpen:false};
+    const cloneBase=()=>BASE_LIST.map(a=>({...a,themes:(a.themes||[]).map(t=>({...t}))}));
+    const keyFor=u=>u?`animeWatchlist_data_${encodeURIComponent(u)}`:LEGACY_KEY;
+    const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const tierOf=s=>s==null||s===''||Number.isNaN(+s)?{b:'tier-neutro',p:'pill-neutro',r:0}:+s>=9.5?{b:'tier-morado',p:'pill-morado',r:0}:+s>=9?{b:'tier-rojo',p:'pill-rojo',r:0}:+s>=8?{b:'tier-azul',p:'pill-azul',r:0}:+s>=7?{b:'tier-verde',p:'pill-verde',r:0}:+s>=6?{b:'tier-amarillo',p:'pill-amarillo',r:0}:{b:'tier-reprobado',p:'pill-reprobado',r:1};
+    const stLbl=s=>({visto:'Visto',viendo:'Viendo',pausado:'Pausado 2027',botado:'Botado'})[s]||s;
+    async function hashPin(p){if(!p)return'';const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+    function loadState(){currentUser=localStorage.getItem(SESSION_KEY)||null;try{const d=JSON.parse(localStorage.getItem(keyFor(currentUser))||'null');if(d&&Array.isArray(d.animes)){state.animes=d.animes;return;}}catch(_){}state.animes=cloneBase();saveState();}
+    function saveState(){try{localStorage.setItem(keyFor(currentUser),JSON.stringify({animes:state.animes}));}catch(_){}}
+    function render(){
+      sessionLabel.textContent=`Sesión: ${currentUser||'Invitado'}`;
+      btnAuth.textContent=currentUser?`${currentUser} · Salir`:'Iniciar sesión';
+      document.querySelectorAll('.status-btn').forEach(b=>b.className=`status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${b.dataset.status===state.status?'bg-purple-600 text-white':'bg-slate-900/80 text-slate-300 border border-slate-700/70'}`);
+      filterOpYesBtn.className=`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${state.onlyOpYes?'bg-purple-600 text-white border-purple-400':'bg-slate-900/80 text-slate-300 border-slate-700/70'}`;
+      filterEdYesBtn.className=`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${state.onlyEdYes?'bg-sky-600 text-white border-sky-400':'bg-slate-900/80 text-slate-300 border-slate-700/70'}`;
+      const q=state.search.trim().toLowerCase();
+      const list=state.animes.filter(a=>(state.status==='todos'||a.status===state.status)&&(!state.onlyOpYes||(a.themes||[]).some(t=>t.type==='OP'&&t.yes))&&(!state.onlyEdYes||(a.themes||[]).some(t=>t.type==='ED'&&t.yes))&&(!q||a.title.toLowerCase().includes(q)||(a.jpTitle||'').toLowerCase().includes(q)||(a.themes||[]).some(t=>(t.label+t.title).toLowerCase().includes(q))));
+      list.sort((a,b)=>state.sort==='score-desc'?(b.score??-1)-(a.score??-1):state.sort==='score-asc'?(a.score??999)-(b.score??999):a.title.localeCompare(b.title));
+      resultsCount.textContent=`${list.length} de ${state.animes.length} animes`;
+      emptyState.classList.toggle('hidden',list.length>0);
+      animeGrid.innerHTML=list.map(a=>{const t=tierOf(a.score);const sc=a.score==null||a.score===''?'—':Number(a.score).toFixed(1);return `<article class="glass-card ${t.b} rounded-2xl p-4 flex flex-col justify-between gap-4"><div><div class="flex justify-between gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">${esc(stLbl(a.status))}</span><span class="px-2.5 py-1 rounded-xl text-sm font-extrabold ${t.p}">${sc}</span></div><h2 class="text-base font-bold text-white">${esc(a.title)}</h2>${a.jpTitle?`<p class="text-xs text-slate-400 italic">${esc(a.jpTitle)}</p>`:''}</div><div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/80">${(a.themes||[]).map(th=>`<button type="button" data-aid="${a.id}" data-tid="${th.id}" class="tog-th px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${th.yes?'bg-purple-500/25 border-purple-400 text-white':'bg-slate-900 border-slate-800 text-slate-400'}">${esc(th.label||th.type)}${th.title?' · '+esc(th.title):''}</button>`).join('')}<button type="button" data-edit="${a.id}" class="edit-a ml-auto px-3 py-1 rounded-lg text-xs bg-slate-800 text-slate-200 cursor-pointer">Editar</button></div></article>`;}).join('');
+      const marked=[];state.animes.forEach(a=>(a.themes||[]).forEach(th=>{if(th.yes)marked.push(`${a.title} (${th.label||th.type})`);}));
+      markedThemesCount.textContent=marked.length;
+      markedThemesPanel.classList.toggle('hidden',!state.themesPanelOpen);
+      toggleMarkedThemesIcon.textContent=state.themesPanelOpen?'Ocultar':'Mostrar';
+      markedThemesList.innerHTML=marked.length?marked.map(x=>`<span class="px-3 py-1 rounded-xl text-xs bg-purple-500/15 border border-purple-500/40 text-purple-200">${esc(x)}</span>`).join(''):'<span class="text-xs text-slate-500">Sin temas marcados.</span>';
     }
-
-    function loadState() {
-      currentUser = localStorage.getItem(SESSION_KEY) || null;
-      const key = storageKeyForUser(currentUser);
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.animes)) { state.animes = parsed.animes; return; }
-        }
-      } catch (_) {}
-      if (currentUser) {
-        try {
-          const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
-          if (legacy && Array.isArray(legacy.animes)) { state.animes = legacy.animes; saveState(); return; }
-        } catch (_) {}
-      }
-      state.animes = cloneBase();
-      saveState();
-    }
-
-    function saveState() {
-      try { localStorage.setItem(storageKeyForUser(currentUser), JSON.stringify({ animes: state.animes })); } catch (_) {}
-    }
-
-    function getTier(score) {
-      if (score === null || score === '' || Number.isNaN(Number(score))) return { key: 'neutro', border: 'tier-neutro', pill: 'pill-neutro', reprobado: false };
-      const s = Number(score);
-      if (s >= 9.5) return { key: 'morado', border: 'tier-morado', pill: 'pill-morado', reprobado: false };
-      if (s >= 9.0) return { key: 'rojo', border: 'tier-rojo', pill: 'pill-rojo', reprobado: false };
-      if (s >= 8.0) return { key: 'azul', border: 'tier-azul', pill: 'pill-azul', reprobado: false };
-      if (s >= 7.0) return { key: 'verde', border: 'tier-verde', pill: 'pill-verde', reprobado: false };
-      if (s >= 6.0) return { key: 'amarillo', border: 'tier-amarillo', pill: 'pill-amarillo', reprobado: false };
-      return { key: 'reprobado', border: 'tier-reprobado', pill: 'pill-reprobado', reprobado: true };
-    }
-
-    function statusLabel(status) {
-      return ({ visto: 'Visto', viendo: 'Viendo', pausado: 'Pausado 2027', botado: 'Botado' })[status] || status;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function makeThemeId() { return 'th-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
-
-    function renderSessionUI() {
-      document.getElementById('sessionLabel').textContent = `Sesión: ${currentUser \vert{}\vert{} 'Invitado'}`; document.getElementById('btnAuth').textContent = currentUser ? `${currentUser} · Salir` : 'Iniciar sesión';
-    }
-
-    function renderFiltersUI() {
-      document.querySelectorAll('.status-btn').forEach(btn => {
-        const active = btn.dataset.status === state.status;
-        btn.className = `status-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition shrink-0 ${active ? 'bg-purple-600 text-white' : 'bg-slate-900/80 text-slate-300 border border-slate-700/70 hover:bg-slate-800'}`;
-      });
-      document.getElementById('filterOpYesBtn').className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${state.onlyOpYes ? 'bg-purple-600 text-white border-purple-400' : 'bg-slate-900/80 text-slate-300 border-slate-700/70 hover:bg-slate-800'}`;
-      document.getElementById('filterEdYesBtn').className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${state.onlyEdYes ? 'bg-sky-600 text-white border-sky-400' : 'bg-slate-900/80 text-slate-300 border-slate-700/70 hover:bg-slate-800'}`; const hasFilters = state.status !== 'todos' \vert{}\vert{} state.onlyOpYes \vert{}\vert{} state.onlyEdYes \vert{}\vert{} state.search.trim() !== ''; document.getElementById('btnClearFilters').classList.toggle('hidden', !hasFilters); }  function renderMarkedThemesPanel() { const marked = []; state.animes.forEach(anime => (anime.themes \vert{}\vert{} []).forEach(th => { if (th.yes) marked.push({ anime, theme: th }); })); document.getElementById('markedThemesCount').textContent = String(marked.length); const panel = document.getElementById('markedThemesPanel'); panel.classList.toggle('hidden', !state.themesPanelOpen); document.getElementById('toggleMarkedThemesBtn').setAttribute('aria-expanded', String(state.themesPanelOpen)); document.getElementById('toggleMarkedThemesIcon').textContent = state.themesPanelOpen ? 'Ocultar' : 'Mostrar'; const list = document.getElementById('markedThemesList'); if (!marked.length) { list.innerHTML = '<span class="text-xs text-slate-500">Aún no hay temas marcados.</span>'; return; } list.innerHTML = marked.map(({ anime, theme }) => { const tag = theme.label ? escapeHtml(theme.label) : theme.type; const song = theme.title ? ` · ${escapeHtml(theme.title)}` : '';
-        const style = theme.type === 'OP' ? 'bg-purple-500/15 border-purple-500/40 text-purple-200' : 'bg-sky-500/15 border-sky-500/40 text-sky-200';
-        return `<button type="button" data-edit-anime="${escapeHtml(anime.id)}" class="open-edit-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium cursor-pointer hover:brightness-110 transition ${style}"><span class="font-bold">${escapeHtml(anime.title)}</span><span class="opacity-80">(${tag}${song})</span></button>`; }).join(''); }  function renderGrid() { const q = state.search.trim().toLowerCase(); const filtered = state.animes.filter(anime => { if (state.status !== 'todos' && anime.status !== state.status) return false; const themes = anime.themes \vert{}\vert{} []; if (state.onlyOpYes && !themes.some(t => t.type === 'OP' && t.yes)) return false; if (state.onlyEdYes && !themes.some(t => t.type === 'ED' && t.yes)) return false; if (q) { const hit = (anime.title \vert{}\vert{} '').toLowerCase().includes(q) \vert{}\vert{} (anime.jpTitle \vert{}\vert{} '').toLowerCase().includes(q) \vert{}\vert{} themes.some(t => (t.type \vert{}\vert{} '').toLowerCase().includes(q) \vert{}\vert{} (t.label \vert{}\vert{} '').toLowerCase().includes(q) \vert{}\vert{} (t.title \vert{}\vert{} '').toLowerCase().includes(q)); if (!hit) return false; } return true; }); filtered.sort((a, b) => { if (state.sort === 'score-desc') return (b.score ?? -1) - (a.score ?? -1) \vert{}\vert{} a.title.localeCompare(b.title); if (state.sort === 'score-asc') return (a.score ?? 999) - (b.score ?? 999) \vert{}\vert{} a.title.localeCompare(b.title); return a.title.localeCompare(b.title); }); document.getElementById('resultsCount').textContent = `${filtered.length} de ${state.animes.length} anime${state.animes.length === 1 ? '' : 's'}`;
-      const grid = document.getElementById('animeGrid');
-      const empty = document.getElementById('emptyState');
-      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
-      empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(anime => {
-        const tier = getTier(anime.score);
-        const hasScore = anime.score !== null && anime.score !== '' && !Number.isNaN(Number(anime.score));
-        const scoreText = hasScore ? Number(anime.score).toFixed(1) : '—';
-        const themes = anime.themes || [];
-        const themesHtml = themes.length ? themes.map(th => {
-          const label = th.label ? escapeHtml(th.label) : th.type;
-          const song = th.title ? `<span class="opacity-80 font-normal">· ${escapeHtml(th.title)}</span>` : '';
-          const activeClass = th.yes ? (th.type === 'OP' ? 'bg-purple-500/25 border-purple-400/70 text-purple-100' : 'bg-sky-500/25 border-sky-400/70 text-sky-100') : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200';
-          return `<button type="button" data-anime-id="${escapeHtml(anime.id)}" data-theme-id="${escapeHtml(th.id)}" aria-pressed="${th.yes}" class="toggle-theme-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-medium cursor-pointer transition ${activeClass}"><span>${label}</span>${song}</button>`;
-        }).join('') : '<span class="text-xs text-slate-500">Sin temas agregados</span>';
-        return `<article class="glass-card ${tier.border} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4"><div><div class="flex items-start justify-between gap-3 mb-2"><div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800/90 text-slate-300 border border-slate-700/70">${escapeHtml(statusLabel(anime.status))}</span>${tier.reprobado ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-950/90 text-red-300 border border-red-800/80">Reprobado</span>' : ''}</div><span class="px-2.5 py-1 rounded-xl text-sm font-extrabold shrink-0 ${tier.pill}">${scoreText}</span></div><h2 class="text-base font-bold text-white leading-snug">${escapeHtml(anime.title)}</h2>${anime.jpTitle ? `<p class="text-xs text-slate-400 italic mt-0.5">${escapeHtml(anime.jpTitle)}</p>` : ''}</div><div class="space-y-2 pt-3 border-t border-slate-800/80"><div class="flex flex-wrap items-center gap-1.5">${themesHtml}</div><div class="flex items-center justify-between gap-2 pt-1"><div class="flex items-center gap-1.5"><button type="button" data-anime-id="${escapeHtml(anime.id)}" data-type="OP" class="quick-add-theme px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-purple-600/30 text-slate-300 hover:text-purple-200 border border-slate-700/70 cursor-pointer transition">+ OP</button><button type="button" data-anime-id="${escapeHtml(anime.id)}" data-type="ED" class="quick-add-theme px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-600/30 text-slate-300 hover:text-sky-200 border border-slate-700/70 cursor-pointer transition">+ ED</button></div><button type="button" data-edit-anime="${escapeHtml(anime.id)}" class="open-edit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer transition">Editar</button></div></div></article>`;
-      }).join('');
-    }
-
-    function render() { renderSessionUI(); renderFiltersUI(); renderMarkedThemesPanel(); renderGrid(); }
-
-    // Auth modal
-    const authModal = document.getElementById('authModal');
-    function openAuthModal() {
-      document.getElementById('authUser').value = currentUser || '';
-      document.getElementById('authPin').value = '';
-      document.getElementById('authError').classList.add('hidden');
-      authModal.classList.remove('hidden'); authModal.classList.add('flex');
-    }
-    function closeAuthModal() { authModal.classList.add('hidden'); authModal.classList.remove('flex'); }
-
-    document.getElementById('btnAuth').addEventListener('click', openAuthModal);
-    document.getElementById('btnCloseAuth').addEventListener('click', closeAuthModal);
-    authModal.addEventListener('click', e => { if (e.target === authModal) closeAuthModal(); });
-
-    document.getElementById('authForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const user = document.getElementById('authUser').value.trim();
-      const pin = document.getElementById('authPin').value;
-      const errEl = document.getElementById('authError');
-      if (!user) return;
-      const users = loadUsers();
-      const pinHash = await hashPin(pin);
-      if (users[user] && users[user].pinHash && users[user].pinHash !== pinHash) {
-        errEl.textContent = 'PIN incorrecto para este usuario.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      users[user] = { pinHash };
-      saveUsers(users);
-      localStorage.setItem(SESSION_KEY, user);
-      closeAuthModal();
-      loadState();
-      render();
-    });
-
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY);
-      closeAuthModal();
-      loadState();
-      render();
-    });
-
-    // JSON modal
-    const jsonModal = document.getElementById('jsonModal');
-    function openJsonModal(mode) {
-      document.getElementById('jsonModalTitle').textContent = mode === 'export' ? 'Exportar JSON' : 'Importar JSON';
-      document.getElementById('jsonArea').value = mode === 'export' ? JSON.stringify(state.animes, null, 2) : '';
-      document.getElementById('btnApplyJson').classList.toggle('hidden', mode === 'export');
-      jsonModal.classList.remove('hidden'); jsonModal.classList.add('flex');
-    }
-    function closeJsonModal() { jsonModal.classList.add('hidden'); jsonModal.classList.remove('flex'); }
-
-    document.getElementById('btnExportJson').addEventListener('click', () => openJsonModal('export'));
-    document.getElementById('btnImportJson').addEventListener('click', () => openJsonModal('import'));
-    document.getElementById('btnCloseJson').addEventListener('click', closeJsonModal);
-    jsonModal.addEventListener('click', e => { if (e.target === jsonModal) closeJsonModal(); });
-
-    document.getElementById('btnCopyJson').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(document.getElementById('jsonArea').value); } catch (_) {}
-    });
-
-    document.getElementById('btnApplyJson').addEventListener('click', () => {
-      try {
-        const parsed = JSON.parse(document.getElementById('jsonArea').value);
-        if (!Array.isArray(parsed)) throw new Error('Formato inválido');
-        state.animes = parsed;
-        saveState();
-        closeJsonModal();
-        render();
-      } catch (_) {
-        openConfirm('JSON inválido', 'Revisa que el texto sea un arreglo JSON válido antes de importar.', null);
-      }
-    });
-
-    // Modal Anime
-    const modal = document.getElementById('animeModal');
-    const form = document.getElementById('animeForm');
-    const fieldScore = document.getElementById('fieldScore');
-
-    function updateModalScorePreview() {
-      const raw = fieldScore.value.trim();
-      const tier = getTier(raw === '' ? null : Number(raw));
-      const badge = document.getElementById('modalScorePreview');
-      badge.className = `text-[11px] font-semibold px-2 py-0.5 rounded-md ${tier.pill}`;
-      badge.textContent = raw === '' ? 'Sin nota' : (tier.reprobado ? 'Reprobado' : Number(raw).toFixed(1));
-    }
-
-    function renderModalThemes() {
-      const container = document.getElementById('modalThemesList');
-      if (!draftThemes.length) { container.innerHTML = '<p class="text-xs text-slate-500">Usa "+ OP" o "+ ED" para agregar temas de este anime.</p>'; return; }
-      container.innerHTML = draftThemes.map((th, idx) => `
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
-          <select data-idx="${idx}" class="draft-type px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
-            <option value="OP" ${th.type === 'OP' ? 'selected' : ''}>OP</option>
-            <option value="ED" ${th.type === 'ED' ? 'selected' : ''}>ED</option>
-          </select>
-          <input data-idx="${idx}" type="text" value="${escapeHtml(th.label)}" placeholder="Etiqueta (ej. OP 2)" class="draft-label w-24 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
-          <input data-idx="${idx}" type="text" value="${escapeHtml(th.title)}" placeholder="Canción (opcional)" class="draft-title flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 cursor-pointer select-none">
-            <input data-idx="${idx}" type="checkbox" class="draft-yes accent-purple-500" ${th.yes ? 'checked' : ''} /><span>Sí</span>
-          </label>
-          <button data-idx="${idx}" type="button" class="draft-remove px-2 py-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-950/50 text-xs cursor-pointer">✕</button>
-        </div>`).join('');
-    }
-
-    function openModal(animeId = null) {
-      const btnDelete = document.getElementById('btnDeleteAnime');
-      if (animeId) {
-        const anime = state.animes.find(a => a.id === animeId);
-        if (!anime) return;
-        document.getElementById('modalTitle').textContent = 'Editar anime';
-        document.getElementById('fieldId').value = anime.id;
-        document.getElementById('fieldTitle').value = anime.title || '';
-        document.getElementById('fieldJpTitle').value = anime.jpTitle || '';
-        document.getElementById('fieldScore').value = anime.score ?? '';
-        document.getElementById('fieldStatus').value = anime.status || 'visto';
-        draftThemes = (anime.themes || []).map(t => ({ ...t }));
-        btnDelete.classList.remove('hidden');
-      } else {
-        document.getElementById('modalTitle').textContent = 'Agregar anime';
-        form.reset();
-        document.getElementById('fieldId').value = '';
-        document.getElementById('fieldStatus').value = 'viendo';
-        draftThemes = [];
-        btnDelete.classList.add('hidden');
-      }
-      updateModalScorePreview(); renderModalThemes();
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-    }
-    function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-
-    const confirmModal = document.getElementById('confirmModal');
-    function openConfirm(title, message, onOk) {
-      pendingConfirm = onOk;
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = message;
-      document.getElementById('btnConfirmOk').classList.toggle('hidden', !onOk);
-      confirmModal.classList.remove('hidden'); confirmModal.classList.add('flex');
-    }
-    document.getElementById('btnConfirmCancel').addEventListener('click', () => { pendingConfirm = null; confirmModal.classList.add('hidden'); confirmModal.classList.remove('flex'); });
-    document.getElementById('btnConfirmOk').addEventListener('click', () => { if (typeof pendingConfirm === 'function') pendingConfirm(); pendingConfirm = null; confirmModal.classList.add('hidden'); confirmModal.classList.remove('flex'); });
-
-    document.getElementById('btnAddAnime').addEventListener('click', () => openModal(null));
-    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    fieldScore.addEventListener('input', updateModalScorePreview);
-
-    document.getElementById('modalAddOpBtn').addEventListener('click', () => {
-      const count = draftThemes.filter(t => t.type === 'OP').length + 1;
-      draftThemes.push({ id: makeThemeId(), type: 'OP', label: `OP ${count}`, title: '', yes: false }); renderModalThemes(); }); document.getElementById('modalAddEdBtn').addEventListener('click', () => { const count = draftThemes.filter(t => t.type === 'ED').length + 1; draftThemes.push({ id: makeThemeId(), type: 'ED', label: `ED ${count}`, title: '', yes: false });
-      renderModalThemes();
-    });
-
-    document.getElementById('modalThemesList').addEventListener('input', e => {
-      const idx = Number(e.target.dataset.idx);
-      if (!draftThemes[idx]) return;
-      if (e.target.classList.contains('draft-label')) draftThemes[idx].label = e.target.value;
-      if (e.target.classList.contains('draft-title')) draftThemes[idx].title = e.target.value;
-    });
-    document.getElementById('modalThemesList').addEventListener('change', e => {
-      const idx = Number(e.target.dataset.idx);
-      if (!draftThemes[idx]) return;
-      if (e.target.classList.contains('draft-type')) draftThemes[idx].type = e.target.value;
-      if (e.target.classList.contains('draft-yes')) draftThemes[idx].yes = e.target.checked;
-    });
-    document.getElementById('modalThemesList').addEventListener('click', e => {
-      const btn = e.target.closest('.draft-remove');
-      if (!btn) return;
-      draftThemes.splice(Number(btn.dataset.idx), 1);
-      renderModalThemes();
-    });
-
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const title = document.getElementById('fieldTitle').value.trim();
-      if (!title) return;
-      const rawScore = document.getElementById('fieldScore').value.trim();
-      const score = rawScore === '' ? null : Math.min(10, Math.max(0, Number(rawScore)));
-      const id = document.getElementById('fieldId').value;
-      const entry = {
-        id: id || 'anime-' + Date.now().toString(36),
-        title,
-        jpTitle: document.getElementById('fieldJpTitle').value.trim(),
-        score,
-        status: document.getElementById('fieldStatus').value,
-        themes: draftThemes.map(t => ({ id: t.id || makeThemeId(), type: t.type === 'ED' ? 'ED' : 'OP', label: (t.label || '').trim() || t.type, title: (t.title || '').trim(), yes: Boolean(t.yes) }))
-      };
-      if (id) { const idx = state.animes.findIndex(a => a.id === id); if (idx !== -1) state.animes[idx] = entry; }
-      else state.animes.unshift(entry);
-      saveState(); closeModal(); render();
-    });
-
-    document.getElementById('btnDeleteAnime').addEventListener('click', () => {
-      const id = document.getElementById('fieldId').value;
-      const anime = state.animes.find(a => a.id === id);
-      if (!anime) return;
-      openConfirm('Eliminar anime', `Se quitará "${anime.title}" de tu lista.`, () => {
-        state.animes = state.animes.filter(a => a.id !== id);
-        saveState(); closeModal(); render();
-      });
-    });
-
-    document.body.addEventListener('click', e => {
-      const editBtn = e.target.closest('.open-edit-btn');
-      if (editBtn) { openModal(editBtn.dataset.editAnime); return; }
-      const toggleBtn = e.target.closest('.toggle-theme-btn');
-      if (toggleBtn) {
-        const anime = state.animes.find(a => a.id === toggleBtn.dataset.animeId);
-        const th = anime && (anime.themes || []).find(t => t.id === toggleBtn.dataset.themeId);
-        if (th) { th.yes = !th.yes; saveState(); render(); }
-        return;
-      }
-      const quickAdd = e.target.closest('.quick-add-theme');
-      if (quickAdd) {
-        const anime = state.animes.find(a => a.id === quickAdd.dataset.animeId);
-        if (anime) {
-          anime.themes = anime.themes || [];
-          const type = quickAdd.dataset.type === 'ED' ? 'ED' : 'OP';
-          const count = anime.themes.filter(t => t.type === type).length + 1;
-          anime.themes.push({ id: makeThemeId(), type, label: `${type}${count}`, title: '', yes: false });
-          saveState(); render();
-        }
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderGrid(); });
-    document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderGrid(); });
-    document.getElementById('statusFilters').addEventListener('click', e => { const btn = e.target.closest('.status-btn'); if (!btn) return; state.status = btn.dataset.status; render(); });
-    document.getElementById('filterOpYesBtn').addEventListener('click', () => { state.onlyOpYes = !state.onlyOpYes; render(); });
-    document.getElementById('filterEdYesBtn').addEventListener('click', () => { state.onlyEdYes = !state.onlyEdYes; render(); });
-    document.getElementById('btnClearFilters').addEventListener('click', () => { state.status = 'todos'; state.onlyOpYes = false; state.onlyEdYes = false; state.search = ''; document.getElementById('searchInput').value = ''; render(); });
-    document.getElementById('toggleMarkedThemesBtn').addEventListener('click', () => { state.themesPanelOpen = !state.themesPanelOpen; renderMarkedThemesPanel(); });
-
-    loadState();
-    render();
+    function renderDraft(){modalThemesList.innerHTML=draftThemes.map((t,i)=>`<div class="flex gap-2 items-center"><select data-i="${i}" class="dt px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-xs"><option ${t.type==='OP'?'selected':''}>OP</option><option ${t.type==='ED'?'selected':''}>ED</option></select><input data-i="${i}" class="dl w-20 px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-xs" value="${esc(t.label)}"><input data-i="${i}" class="dti flex-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-xs" value="${esc(t.title)}" placeholder="Canción"><label class="text-xs flex items-center gap-1"><input data-i="${i}" type="checkbox" class="dy" ${t.yes?'checked':''}>Sí</label><button type="button" data-i="${i}" class="dr px-2 text-rose-300 cursor-pointer">✕</button></div>`).join('');}
+    function openModal(id){const a=id?state.animes.find(x=>x.id===id):null;modalTitle.textContent=a?'Editar anime':'Agregar anime';fieldId.value=a?a.id:'';fieldTitle.value=a?a.title:'';fieldJpTitle.value=a?a.jpTitle||'':'';fieldScore.value=a&&a.score!=null?a.score:'';fieldStatus.value=a?a.status:'viendo';draftThemes=a?(a.themes||[]).map(x=>({...x})):[];btnDeleteAnime.classList.toggle('hidden',!a);renderDraft();animeModal.classList.remove('hidden');animeModal.classList.add('flex');}
+    btnAuth.onclick=()=>{authUser.value=currentUser||'';authPin.value='';authError.classList.add('hidden');authModal.classList.remove('hidden');authModal.classList.add('flex');};
+    btnCloseAuth.onclick=()=>authModal.classList.add('hidden');
+    authForm.onsubmit=async e=>{e.preventDefault();const u=authUser.value.trim(),h=await hashPin(authPin.value),users=JSON.parse(localStorage.getItem(USERS_KEY)||'{}');if(users[u]?.h&&users[u].h!==h){authError.textContent='PIN incorrecto.';authError.classList.remove('hidden');return;}users[u]={h};localStorage.setItem(USERS_KEY,JSON.stringify(users));localStorage.setItem(SESSION_KEY,u);authModal.classList.add('hidden');loadState();render();};
+    btnLogout.onclick=()=>{localStorage.removeItem(SESSION_KEY);authModal.classList.add('hidden');loadState();render();};
+    btnExportJson.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(state.animes,null,2));}catch(_){}};
+    btnAddAnime.onclick=()=>openModal(null);btnCloseModal.onclick=btnCancelModal.onclick=()=>animeModal.classList.add('hidden');
+    modalAddOpBtn.onclick=()=>{draftThemes.push({id:'t'+Date.now(),type:'OP',label:'OP '+(draftThemes.filter(x=>x.type==='OP').length+1),title:'',yes:false});renderDraft();};
+    modalAddEdBtn.onclick=()=>{draftThemes.push({id:'t'+Date.now(),type:'ED',label:'ED '+(draftThemes.filter(x=>x.type==='ED').length+1),title:'',yes:false});renderDraft();};
+    modalThemesList.oninput=e=>{const i=+e.target.dataset.i;if(!draftThemes[i])return;if(e.target.classList.contains('dl'))draftThemes[i].label=e.target.value;if(e.target.classList.contains('dti'))draftThemes[i].title=e.target.value;};
+    modalThemesList.onchange=e=>{const i=+e.target.dataset.i;if(!draftThemes[i])return;if(e.target.classList.contains('dt'))draftThemes[i].type=e.target.value;if(e.target.classList.contains('dy'))draftThemes[i].yes=e.target.checked;};
+    modalThemesList.onclick=e=>{if(e.target.classList.contains('dr')){draftThemes.splice(+e.target.dataset.i,1);renderDraft();}};
+    animeForm.onsubmit=e=>{e.preventDefault();const title=fieldTitle.value.trim();if(!title)return;const raw=fieldScore.value.trim();const entry={id:fieldId.value||'a'+Date.now(),title,jpTitle:fieldJpTitle.value.trim(),score:raw===''?null:Math.min(10,Math.max(0,+raw)),status:fieldStatus.value,themes:draftThemes};const idx=state.animes.findIndex(x=>x.id===entry.id);if(idx>=0)state.animes[idx]=entry;else state.animes.unshift(entry);saveState();animeModal.classList.add('hidden');render();};
+    btnDeleteAnime.onclick=()=>{state.animes=state.animes.filter(x=>x.id!==fieldId.value);saveState();animeModal.classList.add('hidden');render();};
+    document.body.onclick=e=>{const ed=e.target.closest('.edit-a');if(ed){openModal(ed.dataset.edit);return;}const tg=e.target.closest('.tog-th');if(tg){const a=state.animes.find(x=>x.id===tg.dataset.aid),th=a?.themes?.find(x=>x.id===tg.dataset.tid);if(th){th.yes=!th.yes;saveState();render();}}};
+    searchInput.oninput=e=>{state.search=e.target.value;render();};sortSelect.onchange=e=>{state.sort=e.target.value;render();};
+    statusFilters.onclick=e=>{const b=e.target.closest('.status-btn');if(b){state.status=b.dataset.status;render();}};
+    filterOpYesBtn.onclick=()=>{state.onlyOpYes=!state.onlyOpYes;render();};filterEdYesBtn.onclick=()=>{state.onlyEdYes=!state.onlyEdYes;render();};
+    toggleMarkedThemesBtn.onclick=()=>{state.themesPanelOpen=!state.themesPanelOpen;render();};
+    loadState();render();
   </script>
 </body>
 </html>
